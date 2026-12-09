@@ -124,8 +124,45 @@ code{background:var(--bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhe
 .pk{font-size:30px}
 @keyframes rise{0%{transform:translate(-50%,-50%) scale(.4) rotate(-10deg);opacity:0}20%{opacity:1;transform:translate(-50%,-70%) scale(1.25) rotate(-8deg)}100%{transform:translate(-50%,-190%) scale(1) rotate(5deg);opacity:0}}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+/* site-wide comic x kawaii */
+body{background:light-dark(#fff7ee,#16121d) radial-gradient(circle,light-dark(rgba(214,40,40,.09),rgba(255,143,181,.12)) 1.4px,transparent 1.8px) 0 0/14px 14px}
+header{background:linear-gradient(115deg,#d62828 0 54%,#ff8fb5 54% 100%);position:relative;overflow:hidden;border-bottom:4px solid #141414;align-items:center}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.2) 1.3px,transparent 1.7px) 0 0/8px 8px;-webkit-mask-image:linear-gradient(115deg,#000 0 54%,transparent 54%);mask-image:linear-gradient(115deg,#000 0 54%,transparent 54%)}
+header::after{content:"✨ 💖 ✨";position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 6px);font-size:13px;letter-spacing:5px}
+header>*{position:relative}
+header h1{font:400 clamp(46px,11vw,66px)/.95 Bangers,Impact,sans-serif;color:#ffd60a;-webkit-text-stroke:2px #141414;text-shadow:4px 4px 0 #141414;letter-spacing:.03em}
+header p{display:inline-block;margin-top:10px;background:#fff;color:#141414;opacity:1;border:2px solid #141414;border-radius:14px;padding:2px 10px;font-weight:700;font-size:13px}
+#nudge{background:#ffd60a;color:#141414;border:3px solid #141414;box-shadow:4px 4px 0 #141414;border-radius:12px;font:400 21px Bangers,Impact,sans-serif;letter-spacing:.05em;transform:rotate(2deg);margin-top:14px}
+#nudge:active{transform:translate(2px,2px) rotate(2deg);box-shadow:2px 2px 0 #141414}
+.nav button{background:#fff;color:#141414;border:2.5px solid #141414;box-shadow:3px 3px 0 #141414;border-radius:8px}
+.nav button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141414}
+#today{font:400 19px Bangers,Impact,sans-serif;letter-spacing:.05em;background:#ffd60a}
+.nav .lbl{font:400 26px/1 Bangers,Impact,sans-serif;letter-spacing:.04em}
+.nav .lbl small{font-family:Fredoka,system-ui,sans-serif;font-weight:500;font-size:13px;margin-top:4px;letter-spacing:0;color:light-dark(#c2185b,#ffb3d0)}
+.verse figure{background:#fff;color:#141414;border:3px solid #141414;border-top:9px solid #ff8fb5;border-radius:6px;box-shadow:6px 6px 0 #141414;position:relative}
+.verse figure::after{content:"✨";position:absolute;right:12px;top:8px;font-size:20px}
+.verse small{display:inline-block;background:#ffd60a;color:#141414;border:2px solid #141414;padding:0 8px;font:400 16px Bangers,Impact,sans-serif;letter-spacing:.06em;transform:rotate(-1.5deg);margin-bottom:8px}
+.verse blockquote{color:#141414}
+.verse figcaption{color:#c2185b;font-family:Fredoka,system-ui,sans-serif;font-weight:500}
+.foot{color:light-dark(#5a2a40,#ecd3df)}
+details{background:#fff;color:#141414;border:2.5px solid #141414;border-radius:8px;box-shadow:4px 4px 0 #141414;margin-bottom:14px}
+summary{color:#141414;font:400 21px Bangers,Impact,sans-serif;letter-spacing:.04em}
+details p{color:#3d3d3d}
+details .row label{color:#141414}
+details .row input{background:#fff7ee;border:2px solid #141414;color:#141414}
+.btn,.row button{border:2px solid #141414;background:#ffe3ef;color:#5a2a40;border-radius:999px;font-family:Fredoka,system-ui,sans-serif;font-weight:700}
+code{background:#fff0f6;color:#5a2a40;border:1px dashed #f7a8c6}
+#toast{background:#fff;color:#141414;border:3px solid #141414;box-shadow:4px 4px 0 #141414;border-radius:16px;font-family:Fredoka,system-ui,sans-serif;font-weight:700}
+#status{font-family:Fredoka,system-ui,sans-serif;font-weight:500}
+#pick{background:linear-gradient(115deg,#d62828 0 50%,#ff8fb5 50%)}
+#pick h2{font:400 60px/1 Bangers,Impact,sans-serif;color:#ffd60a;-webkit-text-stroke:2px #141414;text-shadow:4px 4px 0 #141414;letter-spacing:.03em}
+#pick p{background:#fff;color:#141414;border:2px solid #141414;border-radius:14px;padding:4px 12px;font-weight:700}
+#pick button{display:flex;align-items:center;justify-content:center;gap:10px}
+#pick .pj{background:#1d4ed8;border:3px solid #141414;box-shadow:5px 5px 0 #141414;border-radius:8px;font:400 30px Bangers,Impact,sans-serif;letter-spacing:.05em}
+#pick .pz{background:#fff0f6;color:#e0457b;border:3px dashed #e0457b;border-radius:999px;font:700 25px Fredoka,system-ui,sans-serif}
+#pick .mascot{width:42px;height:42px}
 </style></head><body>
-<div id="pick"><h2>WHO'S THIS?</h2><p>Pick once. This phone remembers.</p><button data-me="jeremiah" style="background:#1d4ed8">Jeremiah</button><button data-me="zoe" style="background:#e0457b">Zoe</button></div>
+<div id="pick"><h2>WHO'S THIS?</h2><p>Pick once. This phone remembers.</p><button data-me="jeremiah" class="pj">Jeremiah</button><button data-me="zoe" class="pz">Zoe</button></div>
 <header><div><h1>75 HARD</h1><p id="tag">Jeremiah &amp; Zoe · no days off</p></div><button id="nudge" disabled>Nudge 👀</button></header>
 <div class="nav"><button id="prev" aria-label="Previous day">‹</button><div class="lbl" id="vlbl">Today<small>&nbsp;</small></div><button id="next" aria-label="Next day">›</button><button id="today">Today</button></div>
 <section class="verse"><figure><small>TODAY'S VERSE</small><blockquote id="vtext"></blockquote><figcaption id="vref"></figcaption></figure></section>
@@ -175,7 +212,7 @@ const nameOf=id=>P.find(p=>p.id===id).name;
 const other=()=>me==='jeremiah'?'zoe':'jeremiah';
 
 // app icon for the home screen
-{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle='#141414';x.fillRect(0,0,180,180);x.fillStyle='#f3f0e8';x.font='bold 96px Impact, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('75',90,84);x.fillStyle='#d9411e';x.fillRect(40,140,100,10);$('icon').href=c.toDataURL('image/png')}
+{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle='#ff8fb5';x.fillRect(0,0,180,180);x.fillStyle='#d62828';x.beginPath();x.moveTo(0,0);x.lineTo(125,0);x.lineTo(55,180);x.lineTo(0,180);x.fill();x.font='bold 104px Impact, sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=8;x.strokeStyle='#141414';x.fillStyle='#141414';x.fillText('75',96,98);x.strokeText('75',90,92);x.fillStyle='#ffd60a';x.fillText('75',90,92);$('icon').href=c.toDataURL('image/png')}
 
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 function notify(msg,title,tag){
@@ -263,6 +300,7 @@ async function loadAll(){
   ready=true;st.textContent='Synced live.';render();
 }
 
+document.querySelector('#pick .pj').insertAdjacentHTML('afterbegin',ART.comic);document.querySelector('#pick .pz').insertAdjacentHTML('afterbegin',ART.kawaii);
 render();
 if(!window.supabase||SUPABASE_URL.startsWith('PASTE')){st.textContent='Not connected yet: the database settings still need to be filled in.'}
 else{
