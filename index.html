@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" id="icon">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f0e8,#121212);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#141414,#f1eee6);--mute:light-dark(#6b675f,#a29d93);--line:light-dark(#dcd7cb,#353535);--j:light-dark(#1d4ed8,#6b93ff);--z:light-dark(#d9411e,#ff7a52)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f0e8,#121212);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#141414,#f1eee6);--mute:light-dark(#6b675f,#a29d93);--line:light-dark(#dcd7cb,#353535);--j:light-dark(#1d4ed8,#6b93ff);--z:light-dark(#e0457b,#ff7ab3)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
@@ -69,10 +69,24 @@ code{background:var(--bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhe
 #pick button{width:min(320px,100%);min-height:60px;border-radius:14px;border:0;font-weight:800;font-size:20px;cursor:pointer;color:#fff}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%) translateY(120px);background:#141414;color:#f3f0e8;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:5;max-width:90vw}
 #toast.on{transform:translateX(-50%) translateY(0)}
+.verse{max-width:1240px;margin:0 auto 16px;padding:0 max(5vw,16px)}
+.verse figure{margin:0;background:var(--card);border:1px solid var(--line);border-left:6px solid #c9a227;border-radius:14px;padding:14px 16px}
+.verse small{display:block;font-weight:800;font-size:12px;color:#c9a227;letter-spacing:.02em;margin-bottom:4px}
+.verse blockquote{margin:0;font-size:17px;line-height:1.45;font-style:italic}
+.verse figcaption{margin-top:6px;font-size:14px;color:var(--mute);font-weight:600}
+.mood{font-weight:800;font-size:15px;margin-top:2px;color:var(--c)}
+.streak{font-size:14px;color:var(--mute)}
+.tasks .em{flex:none;font-size:20px;width:26px;text-align:center}
+.tasks button[aria-pressed=true] .bx{animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.card.win{box-shadow:0 0 0 3px var(--c),0 10px 30px color-mix(in srgb,var(--c) 35%,transparent)}
+.boom{position:fixed;font-size:28px;pointer-events:none;z-index:20;animation:fly 1.4s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 </style></head><body>
-<div id="pick"><h2>WHO'S THIS?</h2><p>Pick once. This phone remembers.</p><button data-me="jeremiah" style="background:#1d4ed8">Jeremiah</button><button data-me="zoe" style="background:#d9411e">Zoe</button></div>
-<header><div><h1>75 HARD</h1><p>Jeremiah &amp; Zoe · no days off</p></div><button id="nudge" disabled>Nudge 👀</button></header>
+<div id="pick"><h2>WHO'S THIS?</h2><p>Pick once. This phone remembers.</p><button data-me="jeremiah" style="background:#1d4ed8">Jeremiah</button><button data-me="zoe" style="background:#e0457b">Zoe</button></div>
+<header><div><h1>75 HARD</h1><p id="tag">Jeremiah &amp; Zoe · no days off</p></div><button id="nudge" disabled>Nudge 👀</button></header>
 <div class="nav"><button id="prev" aria-label="Previous day">‹</button><div class="lbl" id="vlbl">Today<small>&nbsp;</small></div><button id="next" aria-label="Next day">›</button><button id="today">Today</button></div>
+<section class="verse"><figure><small>TODAY'S VERSE</small><blockquote id="vtext"></blockquote><figcaption id="vref"></figcaption></figure></section>
 <main id="cards"></main>
 <div class="foot">
 <div class="leg"><span><i></i>All 6 done</span><span><i style="opacity:.35"></i>Partial</span><span><i style="background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--line)"></i>Missed</span><span>Tap a square to see that day</span></div>
@@ -94,8 +108,11 @@ const SUPABASE_URL='https://jusqyvzxsbfhcuxnuqqv.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp1c3F5dnp4c2JmaGN1eG51cXF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NTQzOTYsImV4cCI6MjExMjQzMDM5Nn0.iLTBx4jiLsdMEblXw1NAXzoP7mNv5L60d7VeKiyvIkY';
 const TOPICS={jeremiah:'75hard-jeremiah-9256a06733',zoe:'75hard-zoe-260ee7a442'};
 // ====================
-const P=[{id:'jeremiah',name:'Jeremiah',c:'var(--j)'},{id:'zoe',name:'Zoe',c:'var(--z)'}];
-const T=[['w1','Workout 1','45 minutes'],['w2','Workout 2','45 minutes, outdoors'],['diet','Followed the diet','No cheat meals, no alcohol'],['water','Gallon of water',''],['read','Read 10 pages','Nonfiction'],['pic','Progress photo','']];
+const P=[{id:'jeremiah',name:'Jeremiah',pro:'his',c:'var(--j)'},{id:'zoe',name:'Zoe',pro:'her',c:'var(--z)'}];
+const T=[['w1','Workout 1','45 minutes','💪','completed {p} first workout'],['w2','Workout 2','45 minutes, outdoors','🌳','completed {p} second workout (outside)'],['diet','Followed the diet','No cheat meals, no alcohol','🥗','stuck to {p} diet today'],['water','Gallon of water','Every last drop','💧','finished {p} gallon of water'],['read','Read 10 pages','Nonfiction','📖','read {p} 10 pages'],['pic','Progress photo','Proof or it didn\'t happen','📸','took {p} progress photo']];
+const TAGS=['Jeremiah & Zoe · no days off','Discipline beats motivation','Two people. Zero excuses.','Do it tired. Do it anyway.','Iron sharpens iron','Win the day. Repeat.','Comfort is the enemy','Future you is watching'];
+const MOODS=['Clock\'s ticking ⏳','Warmed up 🔥','Getting there 💨','Halfway. Keep going.','Two more. Lock in.','One left. Finish it.','Day locked in 🔒🔥'];
+const V=[["I can do all things through Christ, who strengthens me.","Philippians 4:13"],["Iron sharpens iron; so a man sharpens his friend's countenance.","Proverbs 27:17"],["Two are better than one, because they have a good reward for their labor. For if they fall, the one will lift up his fellow.","Ecclesiastes 4:9-10"],["Let's not be weary in doing good, for we will reap in due season, if we don't give up.","Galatians 6:9"],["For God didn't give us a spirit of fear, but of power, love, and self-control.","2 Timothy 1:7"],["And whatever you do, work heartily, as for the Lord, and not for men.","Colossians 3:23"],["Don't you know that those who run in a race all run, but one receives the prize? Run like that, so that you may win.","1 Corinthians 9:24"],["All chastening seems for the present to be not joyous but grievous; yet afterward it yields the peaceful fruit of righteousness to those who have been trained by it.","Hebrews 12:11"],["Whether therefore you eat, or drink, or whatever you do, do all to the glory of God.","1 Corinthians 10:31"],["Let's run with perseverance the race that is set before us.","Hebrews 12:1"],["Blessed is a person who endures temptation, for when he has been approved, he will receive the crown of life.","James 1:12"],["Suffering produces perseverance; and perseverance, proven character; and proven character, hope.","Romans 5:3-4"],["God is our refuge and strength, a very present help in trouble.","Psalm 46:1"],["Don't you know that your body is a temple of the Holy Spirit which is in you? Therefore glorify God in your body.","1 Corinthians 6:19-20"],["Therefore don't be anxious for tomorrow, for tomorrow will be anxious for itself.","Matthew 6:34"],["My flesh and my heart fails, but God is the strength of my heart and my portion forever.","Psalm 73:26"],["My grace is sufficient for you, for my power is made perfect in weakness.","2 Corinthians 12:9"],["For bodily exercise has some value, but godliness has value in all things.","1 Timothy 4:8"],["I press on toward the goal for the prize of the high calling of God in Christ Jesus.","Philippians 3:14"],["The fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith, gentleness, and self-control.","Galatians 5:22-23"],["I have fought the good fight. I have finished the course. I have kept the faith.","2 Timothy 4:7"],["I urge you, brothers, by the mercies of God, to present your bodies a living sacrifice, holy, acceptable to God.","Romans 12:1"],["Let's consider how to provoke one another to love and good works.","Hebrews 10:24"],["Count it all joy, my brothers, when you fall into various temptations, knowing that the testing of your faith produces endurance.","James 1:2-3"],["Watch and pray, that you don't enter into temptation. The spirit indeed is willing, but the flesh is weak.","Matthew 26:41"],["He who began a good work in you will complete it until the day of Jesus Christ.","Philippians 1:6"],["Like a city that is broken down and without walls is a man whose spirit is without restraint.","Proverbs 25:28"],["I beat my body and bring it into submission.","1 Corinthians 9:27"]];
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -118,25 +135,28 @@ const other=()=>me==='jeremiah'?'zoe':'jeremiah';
 {const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle='#141414';x.fillRect(0,0,180,180);x.fillStyle='#f3f0e8';x.font='bold 96px Impact, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('75',90,84);x.fillStyle='#d9411e';x.fillRect(40,140,100,10);$('icon').href=c.toDataURL('image/png')}
 
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
-function notify(msg){
-  fetch('https://ntfy.sh/'+TOPICS[other()],{method:'POST',body:msg,headers:{Title:'75 Hard',Tags:'muscle',Click:location.href.split('#')[0]}}).catch(()=>{});
+function notify(msg,title,tag){
+  fetch('https://ntfy.sh/'+TOPICS[other()],{method:'POST',body:msg,headers:{Title:title||'75 Hard',Tags:tag||'muscle',Click:location.href.split('#')[0]}}).catch(()=>{});
 }
+function boom(){const em=['🔥','💪','🎉','⭐','🏆'];for(let i=0;i<24;i++){const b=document.createElement('span');b.className='boom';b.textContent=em[i%em.length];b.style.left=(window.innerWidth/2)+'px';b.style.top=(window.innerHeight/2)+'px';b.style.setProperty('--dx',(Math.random()*2-1)*45+'vw');b.style.setProperty('--dy',(Math.random()*2-1)*45+'vh');b.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(b);setTimeout(()=>b.remove(),1500)}}
 
 function card(p){
   const s=starts[p.id],n=diff(s,view)+1,c=count(p.id,view),inR=n>=1&&n<=75,mine=p.id===me;
   let done=0;for(let i=0;i<75;i++){const d=add(s,i);if(d>today)break;if(count(p.id,d)===6)done++}
+  let streak=0;{let d=count(p.id,today)===6?today:add(today,-1);while(d>=s&&count(p.id,d)===6){streak++;d=add(d,-1)}}
   const cells=Array.from({length:75},(_,i)=>{const d=add(s,i),k=count(p.id,d);let cl=k===6?'d':k>0?'p':d<today?'m':'';if(d>today)cl+=' f';if(d===view)cl+=' v';return `<button class="${cl}" data-d="${d}" aria-label="Day ${i+1}, ${d}: ${k} of 6"></button>`}).join('');
   const r=rec(p.id,view);
   const dayTxt=inR?`DAY ${n}<span>/75</span>`:(n<1?'NOT STARTED':'FINISHED');
-  return `<section class="card${mine?'':' ro'}" style="--c:${p.c}"><div class="top"><div><div class="name">${p.name} ${mine?'<em>(you)</em>':''}</div><div class="stat">${done} of 75 days complete</div></div><div class="day${inR?'':' sm'}">${dayTxt}</div></div>
+  return `<section class="card${mine?'':' ro'}${c===6?' win':''}" style="--c:${p.c}"><div class="top"><div><div class="name">${p.name} ${mine?'<em>(you)</em>':''}</div><div class="mood">${MOODS[c]}</div><div class="streak">${streak?'🔥 '+streak+' day streak · ':''}${done} of 75 days complete</div></div><div class="day${inR?'':' sm'}">${dayTxt}</div></div>
   <div class="bar"><i style="width:${c/6*100}%"></i></div><div class="stat">${c} of 6 done ${view===today?'today':'this day'}</div>
-  <ul class="tasks">${T.map(t=>{const on=!!r[t[0]];return `<li><button data-p="${p.id}" data-t="${t[0]}" aria-pressed="${on}"${ready&&mine?'':' disabled'}><span class="bx">${on?'✓':''}</span><span><b>${t[1]}</b>${t[2]?'<small>'+t[2]+'</small>':''}</span></button></li>`}).join('')}</ul>
+  <ul class="tasks">${T.map(t=>{const on=!!r[t[0]];return `<li><button data-p="${p.id}" data-t="${t[0]}" aria-pressed="${on}"${ready&&mine?'':' disabled'}><span class="bx">${on?'✓':''}</span><span class="em">${t[3]}</span><span><b>${t[1]}</b>${t[2]?'<small>'+t[2]+'</small>':''}</span></button></li>`}).join('')}</ul>
   <div class="grid">${cells}</div></section>`;
 }
 function render(){
   const vd=parse(view);
   $('vlbl').innerHTML=(view===today?'Today':esc(vd.toLocaleDateString(undefined,{weekday:'long'})))+'<small>'+esc(vd.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}))+'</small>';
   $('next').disabled=view>=today;
+  {const doy=diff(today.slice(0,4)+'-01-01',today);const v=V[doy%V.length];$('vtext').textContent='“'+v[0]+'”';$('vref').textContent=v[1]+' (WEB)';$('tag').textContent=TAGS[doy%TAGS.length]}
   const order=me?[P.find(p=>p.id===me),P.find(p=>p.id!==me)]:P;
   $('cards').innerHTML=order.map(card).join('');
   $('starts').innerHTML=P.map(p=>`<div class="row"><label for="s_${p.id}">${p.name}</label><input type="date" id="s_${p.id}" value="${esc(starts[p.id])}" max="${today}"${p.id===me?'':' disabled'}>${p.id===me?`<button data-r="${p.id}">Restart today</button>`:''}</div>`).join('');
@@ -152,8 +172,9 @@ async function toggle(task){
   const {error}=await sb.from('checks').upsert({who:me,day:view,task,done:on,updated_at:new Date().toISOString()});
   if(error){r[task]=!on;log[k]=r;render();toast('Could not save. Check your connection.');return}
   if(on&&view===today){
-    const c=count(me,today),label=T.find(t=>t[0]===task)[1];
-    notify(c===6?`${nameOf(me)} finished ALL 6 today 🔥`:`${nameOf(me)} checked off: ${label} (${c}/6)`);
+    const c=count(me,today),t=T.find(x=>x[0]===task),who=P.find(p=>p.id===me),dn=diff(starts[me],today)+1;
+    if(c===6){notify(`${who.name} finished ALL 6 for Day ${dn} 🔥 Your move.`,who.name+' locked in Day '+dn,'fire');boom();toast('Day '+dn+' locked in 🔥')}
+    else notify(`${who.name} ${t[4].replace('{p}',who.pro)} ${t[3]} (${c}/6 today)`,'75 Hard','muscle');
   }
 }
 async function saveStart(who,date){
@@ -175,7 +196,8 @@ document.addEventListener('click',e=>{
   else if(b.id==='today'){view=today;render()}
   else if(b.id==='nudge'){
     const o=other(),c=count(o,today);
-    notify(`${nameOf(me)} nudged you 👀 You're at ${c}/6 today.`);
+    const left=6-c;
+    notify(left?`${nameOf(me)} nudged you 👀 Get after it, you've got ${left} task${left>1?'s':''} left today.`:`${nameOf(me)} nudged you 👀 You already finished today. Respect.`,'Nudge from '+nameOf(me),'eyes');
     toast('Nudge sent to '+nameOf(o));b.disabled=true;setTimeout(()=>{b.disabled=false},15000);
   }else if(b.id==='switch'){me=null;try{localStorage.removeItem('me')}catch(err){}render()}
   else if(b.id==='copy'){if(me)navigator.clipboard.writeText(TOPICS[me]).then(()=>toast('Copied')).catch(()=>{})}
