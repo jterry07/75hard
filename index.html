@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>75 Hard</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="75 Hard">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#141414">
+<link rel="apple-touch-icon" id="icon">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f0e8,#121212);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#141414,#f1eee6);--mute:light-dark(#6b675f,#a29d93);--line:light-dark(#dcd7cb,#353535);--j:light-dark(#1d4ed8,#6b93ff);--z:light-dark(#d9411e,#ff7a52)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:#141414;color:#f3f0e8;padding:calc(env(safe-area-inset-top) + 18px) max(5vw,16px) 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+header h1{font:400 clamp(36px,9vw,52px)/1 Anton,Impact,sans-serif;margin:0}
+header p{margin:4px 0 0;opacity:.7;font-size:14px}
+#nudge{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#f3f0e8;color:#141414;font-weight:800;cursor:pointer;white-space:nowrap}
+#nudge:disabled{opacity:.5}
+.nav{display:flex;align-items:center;gap:8px;padding:14px max(5vw,16px);max-width:1240px;margin:auto}
+.nav button{min-width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;font-weight:800}
+.nav button:disabled{opacity:.35}
+.nav .lbl{flex:1;text-align:center;font-weight:800}
+.nav .lbl small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+#today{padding:0 14px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;padding:0 max(5vw,16px) 20px;max-width:1240px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;border-top:6px solid var(--c)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.name{font-weight:800;font-size:20px}
+.name em{font-style:normal;font-weight:400;font-size:13px;color:var(--mute)}
+.day{font:400 48px/1 Anton,Impact,sans-serif;color:var(--c);white-space:nowrap}
+.day.sm{font-size:26px}
+.day span{font-size:20px;color:var(--mute)}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:14px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);transition:width .25s}
+.stat{font-size:14px;color:var(--mute)}
+.tasks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.tasks button{width:100%;min-height:54px;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;text-align:left}
+.tasks .bx{flex:none;width:26px;height:26px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;font-weight:800;color:#fff}
+.tasks button[aria-pressed=true]{border-color:var(--c)}
+.tasks button[aria-pressed=true] .bx{background:var(--c);border-color:var(--c)}
+.tasks button[aria-pressed=true] b{text-decoration:line-through;text-decoration-thickness:2px}
+.tasks b{font-weight:600}
+.tasks small{display:block;color:var(--mute);font-size:13px}
+.tasks button:disabled{cursor:default;opacity:1}
+.ro .tasks button{opacity:.85}
+button:focus-visible{outline:3px solid var(--c,var(--ink));outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin-top:16px}
+.grid button{aspect-ratio:1;border:0;border-radius:4px;background:var(--line);padding:0;cursor:pointer}
+.grid .d{background:var(--c)}
+.grid .p{background:color-mix(in srgb,var(--c) 35%,transparent)}
+.grid .m{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--line)}
+.grid .f{opacity:.45}
+.grid .v{outline:2px solid var(--ink);outline-offset:1px}
+.foot{max-width:1240px;margin:auto;padding:0 max(5vw,16px) calc(env(safe-area-inset-bottom) + 40px);color:var(--mute);font-size:14px}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;background:var(--ink)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:28px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.row label{width:84px;font-weight:600;color:var(--ink)}
+.row input{font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.row button,.btn{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+#pick{position:fixed;inset:0;background:#141414;color:#f3f0e8;display:none;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px;z-index:10;text-align:center}
+#pick h2{font:400 44px/1 Anton,Impact,sans-serif;margin:0}
+#pick button{width:min(320px,100%);min-height:60px;border-radius:14px;border:0;font-weight:800;font-size:20px;cursor:pointer;color:#fff}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%) translateY(120px);background:#141414;color:#f3f0e8;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:5;max-width:90vw}
+#toast.on{transform:translateX(-50%) translateY(0)}
+</style></head><body>
+<div id="pick"><h2>WHO'S THIS?</h2><p>Pick once. This phone remembers.</p><button data-me="jeremiah" style="background:#1d4ed8">Jeremiah</button><button data-me="zoe" style="background:#d9411e">Zoe</button></div>
+<header><div><h1>75 HARD</h1><p>Jeremiah &amp; Zoe · no days off</p></div><button id="nudge" disabled>Nudge 👀</button></header>
+<div class="nav"><button id="prev" aria-label="Previous day">‹</button><div class="lbl" id="vlbl">Today<small>&nbsp;</small></div><button id="next" aria-label="Next day">›</button><button id="today">Today</button></div>
+<main id="cards"></main>
+<div class="foot">
+<div class="leg"><span><i></i>All 6 done</span><span><i style="opacity:.35"></i>Partial</span><span><i style="background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--line)"></i>Missed</span><span>Tap a square to see that day</span></div>
+<details><summary>Notifications setup</summary>
+<p>1. Install the free <b>ntfy</b> app from the App Store and allow notifications.<br>2. In ntfy, tap <b>+</b>, and subscribe to this topic (server: ntfy.sh):</p>
+<p><code id="mytopic"></code> <button class="btn" id="copy">Copy</button></p>
+<p>You'll get an alert when the other person checks something off or nudges you.</p></details>
+<details><summary>Start dates &amp; restarts</summary>
+<p>Miss a task and 75 Hard says you start over at Day 1.</p><div id="starts"></div></details>
+<p>This phone is <b id="whoami"></b>. <button class="btn" id="switch">Switch</button></p>
+<div id="status">Connecting…</div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+// ===== Settings =====
+const SUPABASE_URL='https://jusqyvzxsbfhcuxnuqqv.supabase.co';
+const SUPABASE_KEY='PASTE_ANON_KEY_HERE';
+const TOPICS={jeremiah:'75hard-jeremiah-9256a06733',zoe:'75hard-zoe-260ee7a442'};
+// ====================
+const P=[{id:'jeremiah',name:'Jeremiah',c:'var(--j)'},{id:'zoe',name:'Zoe',c:'var(--z)'}];
+const T=[['w1','Workout 1','45 minutes'],['w2','Workout 2','45 minutes, outdoors'],['diet','Followed the diet','No cheat meals, no alcohol'],['water','Gallon of water',''],['read','Read 10 pages','Nonfiction'],['pic','Progress photo','']];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
+const $=id=>document.getElementById(id);
+const st=$('status');
+let today=ymd(new Date()),view=today,ready=false,sb=null;
+let me=null;try{me=localStorage.getItem('me')}catch(e){}
+if(me!=='jeremiah'&&me!=='zoe')me=null;
+const log={};const starts={jeremiah:today,zoe:today};
+const rec=(p,d)=>log[p+'_'+d]||{};
+const count=(p,d)=>{const r=rec(p,d);return T.filter(t=>r[t[0]]).length};
+const nameOf=id=>P.find(p=>p.id===id).name;
+const other=()=>me==='jeremiah'?'zoe':'jeremiah';
+
+// app icon for the home screen
+{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle='#141414';x.fillRect(0,0,180,180);x.fillStyle='#f3f0e8';x.font='bold 96px Impact, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('75',90,84);x.fillStyle='#d9411e';x.fillRect(40,140,100,10);$('icon').href=c.toDataURL('image/png')}
+
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+function notify(msg){
+  fetch('https://ntfy.sh/'+TOPICS[other()],{method:'POST',body:msg,headers:{Title:'75 Hard',Tags:'muscle',Click:location.href.split('#')[0]}}).catch(()=>{});
+}
+
+function card(p){
+  const s=starts[p.id],n=diff(s,view)+1,c=count(p.id,view),inR=n>=1&&n<=75,mine=p.id===me;
+  let done=0;for(let i=0;i<75;i++){const d=add(s,i);if(d>today)break;if(count(p.id,d)===6)done++}
+  const cells=Array.from({length:75},(_,i)=>{const d=add(s,i),k=count(p.id,d);let cl=k===6?'d':k>0?'p':d<today?'m':'';if(d>today)cl+=' f';if(d===view)cl+=' v';return `<button class="${cl}" data-d="${d}" aria-label="Day ${i+1}, ${d}: ${k} of 6"></button>`}).join('');
+  const r=rec(p.id,view);
+  const dayTxt=inR?`DAY ${n}<span>/75</span>`:(n<1?'NOT STARTED':'FINISHED');
+  return `<section class="card${mine?'':' ro'}" style="--c:${p.c}"><div class="top"><div><div class="name">${p.name} ${mine?'<em>(you)</em>':''}</div><div class="stat">${done} of 75 days complete</div></div><div class="day${inR?'':' sm'}">${dayTxt}</div></div>
+  <div class="bar"><i style="width:${c/6*100}%"></i></div><div class="stat">${c} of 6 done ${view===today?'today':'this day'}</div>
+  <ul class="tasks">${T.map(t=>{const on=!!r[t[0]];return `<li><button data-p="${p.id}" data-t="${t[0]}" aria-pressed="${on}"${ready&&mine?'':' disabled'}><span class="bx">${on?'✓':''}</span><span><b>${t[1]}</b>${t[2]?'<small>'+t[2]+'</small>':''}</span></button></li>`}).join('')}</ul>
+  <div class="grid">${cells}</div></section>`;
+}
+function render(){
+  const vd=parse(view);
+  $('vlbl').innerHTML=(view===today?'Today':esc(vd.toLocaleDateString(undefined,{weekday:'long'})))+'<small>'+esc(vd.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}))+'</small>';
+  $('next').disabled=view>=today;
+  const order=me?[P.find(p=>p.id===me),P.find(p=>p.id!==me)]:P;
+  $('cards').innerHTML=order.map(card).join('');
+  $('starts').innerHTML=P.map(p=>`<div class="row"><label for="s_${p.id}">${p.name}</label><input type="date" id="s_${p.id}" value="${esc(starts[p.id])}" max="${today}"${p.id===me?'':' disabled'}>${p.id===me?`<button data-r="${p.id}">Restart today</button>`:''}</div>`).join('');
+  $('whoami').textContent=me?nameOf(me):'—';
+  $('mytopic').textContent=me?TOPICS[me]:'Pick who you are first';
+  $('nudge').disabled=!me||!ready;
+  $('pick').style.display=me?'none':'flex';
+}
+
+async function toggle(task){
+  const k=me+'_'+view,r=Object.assign({},rec(me,view)),on=!r[task];
+  r[task]=on;log[k]=r;render();
+  const {error}=await sb.from('checks').upsert({who:me,day:view,task,done:on,updated_at:new Date().toISOString()});
+  if(error){r[task]=!on;log[k]=r;render();toast('Could not save. Check your connection.');return}
+  if(on&&view===today){
+    const c=count(me,today),label=T.find(t=>t[0]===task)[1];
+    notify(c===6?`${nameOf(me)} finished ALL 6 today 🔥`:`${nameOf(me)} checked off: ${label} (${c}/6)`);
+  }
+}
+async function saveStart(who,date){
+  starts[who]=date;render();
+  const {error}=await sb.from('starts').upsert({who,start_date:date});
+  if(error)toast('Could not save the start date.');
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.me){me=b.dataset.me;try{localStorage.setItem('me',me)}catch(err){}render()}
+  else if(b.dataset.t){if(ready&&b.dataset.p===me)toggle(b.dataset.t)}
+  else if(b.dataset.d){view=b.dataset.d>today?today:b.dataset.d;render()}
+  else if(b.dataset.r){
+    if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to confirm';return}
+    view=today;saveStart(me,today);
+  }else if(b.id==='prev'){view=add(view,-1);render()}
+  else if(b.id==='next'){if(view<today){view=add(view,1);render()}}
+  else if(b.id==='today'){view=today;render()}
+  else if(b.id==='nudge'){
+    const o=other(),c=count(o,today);
+    notify(`${nameOf(me)} nudged you 👀 You're at ${c}/6 today.`);
+    toast('Nudge sent to '+nameOf(o));b.disabled=true;setTimeout(()=>{b.disabled=false},15000);
+  }else if(b.id==='switch'){me=null;try{localStorage.removeItem('me')}catch(err){}render()}
+  else if(b.id==='copy'){if(me)navigator.clipboard.writeText(TOPICS[me]).then(()=>toast('Copied')).catch(()=>{})}
+});
+document.addEventListener('change',e=>{
+  const m=/^s_(jeremiah|zoe)$/.exec(e.target.id||'');
+  if(m&&m[1]===me&&isDate(e.target.value)&&e.target.value<=today)saveStart(me,e.target.value);
+});
+setInterval(()=>{const t=ymd(new Date());if(t!==today){const w=view===today;today=t;if(w)view=t;render()}},60000);
+
+function applyCheck(row){if(!row||!isDate(row.day))return;const k=row.who+'_'+row.day;log[k]=Object.assign({},log[k],{[row.task]:!!row.done})}
+async function loadAll(){
+  const [a,b]=await Promise.all([sb.from('checks').select('who,day,task,done'),sb.from('starts').select('who,start_date')]);
+  if(a.error||b.error){st.textContent='Could not load progress. Pull down to refresh.';return}
+  for(const k in log)delete log[k];
+  a.data.forEach(applyCheck);
+  b.data.forEach(r=>{if(isDate(r.start_date)&&starts[r.who]!==undefined)starts[r.who]=r.start_date});
+  ready=true;st.textContent='Synced live.';render();
+}
+
+render();
+if(!window.supabase||SUPABASE_URL.startsWith('PASTE')){st.textContent='Not connected yet: the database settings still need to be filled in.'}
+else{
+  sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  loadAll();
+  sb.channel('live').on('postgres_changes',{event:'*',schema:'public',table:'checks'},p=>{applyCheck(p.new);render()})
+    .on('postgres_changes',{event:'*',schema:'public',table:'starts'},p=>{const r=p.new;if(r&&isDate(r.start_date)&&starts[r.who]!==undefined){starts[r.who]=r.start_date;render()}}).subscribe();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){today=ymd(new Date());loadAll()}});
+}
+}
+</script>
+</body></html>
