@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#141414">
 <link rel="apple-touch-icon" id="icon">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Bangers&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f0e8,#121212);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#141414,#f1eee6);--mute:light-dark(#6b675f,#a29d93);--line:light-dark(#dcd7cb,#353535);--j:light-dark(#1d4ed8,#6b93ff);--z:light-dark(#e0457b,#ff7ab3)}
 *{box-sizing:border-box;min-width:0}
@@ -81,6 +81,48 @@ code{background:var(--bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhe
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 .card.win{box-shadow:0 0 0 3px var(--c),0 10px 30px color-mix(in srgb,var(--c) 35%,transparent)}
 .boom{position:fixed;font-size:28px;pointer-events:none;z-index:20;animation:fly 1.4s ease-out forwards}
+/* comic side */
+.comic{--line:#141414;--mute:#3d3d3d;color:#141414;background:#fffdf3 radial-gradient(circle,rgba(29,78,216,.16) 1.3px,transparent 1.7px) 0 0/9px 9px;border:3px solid #141414;border-top:10px solid #d62828;border-radius:6px;box-shadow:7px 7px 0 #141414}
+.comic .name,.comic .day{font-family:Bangers,Impact,sans-serif;letter-spacing:.04em;font-weight:400}
+.comic .name{font-size:28px}
+.comic .name em{font-family:Archivo,sans-serif;letter-spacing:0;color:#3d3d3d}
+.comic .day{font-size:56px;color:#d62828;-webkit-text-stroke:1.5px #141414;text-shadow:3px 3px 0 #141414}
+.comic .day span{color:#1d4ed8;-webkit-text-stroke:1px #141414;text-shadow:none}
+.comic .mood{display:inline-block;background:#ffd60a;border:2px solid #141414;padding:0 8px;color:#141414;transform:rotate(-1.5deg);font:400 18px Bangers,Impact,sans-serif;letter-spacing:.05em;margin:4px 0 2px}
+.comic .tasks button{border:2.5px solid #141414;border-radius:4px;background:#fff;box-shadow:3px 3px 0 #141414}
+.comic .tasks button[aria-pressed=true]{background:#dfe9ff;border-color:#141414}
+.comic .tasks .bx{border-color:#141414;border-radius:3px}
+.comic .tasks button[aria-pressed=true] .bx{background:#d62828;border-color:#141414}
+.comic .bar{border:2px solid #141414;height:14px;background:#fff;border-radius:3px}
+.comic .bar i{background:repeating-linear-gradient(-45deg,#d62828 0 8px,#b51f1f 8px 16px)}
+.comic .grid button{border-radius:2px}
+.comic .grid .d{background:#d62828}
+.comic.win{box-shadow:7px 7px 0 #141414,0 0 0 4px #ffd60a}
+/* kawaii side */
+.kawaii{--line:#f4b6cc;--mute:#a0607a;--ink:#5a2a40;color:#5a2a40;background:#fff0f6 radial-gradient(circle,#ffd3e5 1.5px,transparent 2px) 0 0/22px 22px;border:3px dashed #f7a8c6;border-radius:28px}
+.kawaii .name,.kawaii .day,.kawaii .mood{font-family:Fredoka,system-ui,sans-serif}
+.kawaii .name{font-size:24px;font-weight:700}
+.kawaii .name em{font-family:Archivo,sans-serif}
+.kawaii .day{color:#e0457b;font-weight:700;font-size:46px}
+.kawaii .day span{color:#c48aa3}
+.kawaii .mood{color:#e0457b;font-weight:500}
+.kawaii .tasks button{border:2px solid #f9c6d9;border-radius:999px;background:#fff;padding-inline:16px}
+.kawaii .tasks button[aria-pressed=true]{background:#ffe3ef;border-color:#e0457b}
+.kawaii .tasks .bx{border-radius:50%;border-color:#f4b6cc}
+.kawaii .tasks button[aria-pressed=true] .bx{background:#e0457b;border-color:#e0457b}
+.kawaii .bar{height:12px;background:#ffe0ec;border-radius:99px}
+.kawaii .bar i{background:linear-gradient(90deg,#ffb3d0,#e0457b);border-radius:99px}
+.kawaii .grid button{border-radius:50%}
+.kawaii .grid .d{background:#e0457b}
+.kawaii.win{box-shadow:0 0 0 4px #ffb3d0,0 10px 34px rgba(224,69,123,.35)}
+.who{display:flex;align-items:center;gap:8px}
+.mascot{width:50px;height:50px;flex:none}
+.kawaii.win .mascot{animation:bounce .8s ease infinite alternate}
+@keyframes bounce{to{transform:translateY(-6px) rotate(4deg)}}
+.popw{position:fixed;z-index:20;pointer-events:none;animation:rise 1s ease-out forwards}
+.pc{font:400 32px Bangers,Impact,sans-serif;color:#ffd60a;-webkit-text-stroke:1.5px #141414;text-shadow:3px 3px 0 #141414;letter-spacing:.04em}
+.pk{font-size:30px}
+@keyframes rise{0%{transform:translate(-50%,-50%) scale(.4) rotate(-10deg);opacity:0}20%{opacity:1;transform:translate(-50%,-70%) scale(1.25) rotate(-8deg)}100%{transform:translate(-50%,-190%) scale(1) rotate(5deg);opacity:0}}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 </style></head><body>
 <div id="pick"><h2>WHO'S THIS?</h2><p>Pick once. This phone remembers.</p><button data-me="jeremiah" style="background:#1d4ed8">Jeremiah</button><button data-me="zoe" style="background:#e0457b">Zoe</button></div>
@@ -108,7 +150,8 @@ const SUPABASE_URL='https://jusqyvzxsbfhcuxnuqqv.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp1c3F5dnp4c2JmaGN1eG51cXF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NTQzOTYsImV4cCI6MjExMjQzMDM5Nn0.iLTBx4jiLsdMEblXw1NAXzoP7mNv5L60d7VeKiyvIkY';
 const TOPICS={jeremiah:'75hard-jeremiah-9256a06733',zoe:'75hard-zoe-260ee7a442'};
 // ====================
-const P=[{id:'jeremiah',name:'Jeremiah',pro:'his',c:'var(--j)'},{id:'zoe',name:'Zoe',pro:'her',c:'var(--z)'}];
+const P=[{id:'jeremiah',name:'Jeremiah',pro:'his',c:'var(--j)',theme:'comic',fx:'💥',pops:['POW!','BAM!','WHAM!','ZAP!','KAPOW!','BOOM!'],boom:['💥','⚡','💪','🔥','⭐']},{id:'zoe',name:'Zoe',pro:'her',c:'var(--z)',theme:'kawaii',fx:'🍓',pops:['✨','💖','🍓','🌸','💕'],boom:['💖','✨','🍓','🌸','⭐']}];
+const ART={comic:'<svg class="mascot" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,2 38,19 56,9 46,26 62,32 46,38 56,55 38,45 32,62 26,45 8,55 18,38 2,32 18,26 8,9 26,19" fill="#ffd60a" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/><text x="32" y="40" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="21" fill="#d62828" stroke="#141414" stroke-width="1">POW</text></svg>',kawaii:'<svg class="mascot" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14c-14 0-24 11-24 25 0 12 10 19 24 19s24-7 24-19c0-14-10-25-24-25z" fill="#ff8fb5" stroke="#5a2a40" stroke-width="2.5"/><path d="M21 9c5 0 8 3 11 7 3-4 6-7 11-7-2 6-6 9-11 9s-9-3-11-9z" fill="#7bd389" stroke="#5a2a40" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="37" r="3" fill="#5a2a40"/><circle cx="40" cy="37" r="3" fill="#5a2a40"/><path d="M28.5 42q3.5 3.5 7 0" fill="none" stroke="#5a2a40" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="18" cy="44" rx="4" ry="2.5" fill="#ff5c93" opacity=".55"/><ellipse cx="46" cy="44" rx="4" ry="2.5" fill="#ff5c93" opacity=".55"/><circle cx="21" cy="27" r="1.6" fill="#fff6c2"/><circle cx="43" cy="25" r="1.6" fill="#fff6c2"/><circle cx="33" cy="51" r="1.6" fill="#fff6c2"/></svg>'};
 const T=[['w1','Workout 1','45 minutes','💪','completed {p} first workout'],['w2','Workout 2','45 minutes, outdoors','🌳','completed {p} second workout (outside)'],['diet','Followed the diet','No cheat meals, no alcohol','🥗','stuck to {p} diet today'],['water','Gallon of water','Every last drop','💧','finished {p} gallon of water'],['read','Read 10 pages','Nonfiction','📖','read {p} 10 pages'],['pic','Progress photo','Proof or it didn\'t happen','📸','took {p} progress photo']];
 const TAGS=['Jeremiah & Zoe · no days off','Discipline beats motivation','Two people. Zero excuses.','Do it tired. Do it anyway.','Iron sharpens iron','Win the day. Repeat.','Comfort is the enemy','Future you is watching'];
 const MOODS=['Clock\'s ticking ⏳','Warmed up 🔥','Getting there 💨','Halfway. Keep going.','Two more. Lock in.','One left. Finish it.','Day locked in 🔒🔥'];
@@ -138,7 +181,8 @@ function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');cl
 function notify(msg,title,tag){
   fetch('https://ntfy.sh/'+TOPICS[other()],{method:'POST',body:msg,headers:{Title:title||'75 Hard',Tags:tag||'muscle',Click:location.href.split('#')[0]}}).catch(()=>{});
 }
-function boom(){const em=['🔥','💪','🎉','⭐','🏆'];for(let i=0;i<24;i++){const b=document.createElement('span');b.className='boom';b.textContent=em[i%em.length];b.style.left=(window.innerWidth/2)+'px';b.style.top=(window.innerHeight/2)+'px';b.style.setProperty('--dx',(Math.random()*2-1)*45+'vw');b.style.setProperty('--dy',(Math.random()*2-1)*45+'vh');b.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(b);setTimeout(()=>b.remove(),1500)}}
+function pop(x,y,p){const s=document.createElement('span');s.className='popw '+(p.theme==='comic'?'pc':'pk');s.textContent=p.pops[Math.floor(Math.random()*p.pops.length)];s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1100)}
+function boom(p){const em=p.boom;for(let i=0;i<24;i++){const b=document.createElement('span');b.className='boom';b.textContent=em[i%em.length];b.style.left=(window.innerWidth/2)+'px';b.style.top=(window.innerHeight/2)+'px';b.style.setProperty('--dx',(Math.random()*2-1)*45+'vw');b.style.setProperty('--dy',(Math.random()*2-1)*45+'vh');b.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(b);setTimeout(()=>b.remove(),1500)}}
 
 function card(p){
   const s=starts[p.id],n=diff(s,view)+1,c=count(p.id,view),inR=n>=1&&n<=75,mine=p.id===me;
@@ -147,7 +191,7 @@ function card(p){
   const cells=Array.from({length:75},(_,i)=>{const d=add(s,i),k=count(p.id,d);let cl=k===6?'d':k>0?'p':d<today?'m':'';if(d>today)cl+=' f';if(d===view)cl+=' v';return `<button class="${cl}" data-d="${d}" aria-label="Day ${i+1}, ${d}: ${k} of 6"></button>`}).join('');
   const r=rec(p.id,view);
   const dayTxt=inR?`DAY ${n}<span>/75</span>`:(n<1?'NOT STARTED':'FINISHED');
-  return `<section class="card${mine?'':' ro'}${c===6?' win':''}" style="--c:${p.c}"><div class="top"><div><div class="name">${p.name} ${mine?'<em>(you)</em>':''}</div><div class="mood">${MOODS[c]}</div><div class="streak">${streak?'🔥 '+streak+' day streak · ':''}${done} of 75 days complete</div></div><div class="day${inR?'':' sm'}">${dayTxt}</div></div>
+  return `<section class="card ${p.theme}${mine?'':' ro'}${c===6?' win':''}" style="--c:${p.c}"><div class="top"><div><div class="who">${ART[p.theme]}<div class="name">${p.name} ${mine?'<em>(you)</em>':''}</div></div><div class="mood">${MOODS[c]}</div><div class="streak">${streak?'🔥 '+streak+' day streak · ':''}${done} of 75 days complete</div></div><div class="day${inR?'':' sm'}">${dayTxt}</div></div>
   <div class="bar"><i style="width:${c/6*100}%"></i></div><div class="stat">${c} of 6 done ${view===today?'today':'this day'}</div>
   <ul class="tasks">${T.map(t=>{const on=!!r[t[0]];return `<li><button data-p="${p.id}" data-t="${t[0]}" aria-pressed="${on}"${ready&&mine?'':' disabled'}><span class="bx">${on?'✓':''}</span><span class="em">${t[3]}</span><span><b>${t[1]}</b>${t[2]?'<small>'+t[2]+'</small>':''}</span></button></li>`}).join('')}</ul>
   <div class="grid">${cells}</div></section>`;
@@ -173,8 +217,8 @@ async function toggle(task){
   if(error){r[task]=!on;log[k]=r;render();toast('Could not save. Check your connection.');return}
   if(on&&view===today){
     const c=count(me,today),t=T.find(x=>x[0]===task),who=P.find(p=>p.id===me),dn=diff(starts[me],today)+1;
-    if(c===6){notify(`${who.name} finished ALL 6 for Day ${dn} 🔥 Your move.`,who.name+' locked in Day '+dn,'fire');boom();toast('Day '+dn+' locked in 🔥')}
-    else notify(`${who.name} ${t[4].replace('{p}',who.pro)} ${t[3]} (${c}/6 today)`,'75 Hard','muscle');
+    if(c===6){notify(who.theme==='comic'?`💥 KAPOW! ${who.name} finished ALL 6 for Day ${dn}. Your move.`:`✨ ${who.name} finished ALL 6 for Day ${dn} 💖 Your move.`,who.name+' locked in Day '+dn,'fire');boom(who);toast('Day '+dn+' locked in '+who.fx)}
+    else notify(`${who.fx} ${who.name} ${t[4].replace('{p}',who.pro)} ${t[3]} (${c}/6 today)`,'75 Hard','muscle');
   }
 }
 async function saveStart(who,date){
@@ -186,7 +230,7 @@ async function saveStart(who,date){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.me){me=b.dataset.me;try{localStorage.setItem('me',me)}catch(err){}render()}
-  else if(b.dataset.t){if(ready&&b.dataset.p===me)toggle(b.dataset.t)}
+  else if(b.dataset.t){if(ready&&b.dataset.p===me){if(b.getAttribute('aria-pressed')!=='true'){const r=b.getBoundingClientRect();pop(r.right-40,r.top+r.height/2,P.find(p=>p.id===me))}toggle(b.dataset.t)}}
   else if(b.dataset.d){view=b.dataset.d>today?today:b.dataset.d;render()}
   else if(b.dataset.r){
     if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to confirm';return}
@@ -197,7 +241,8 @@ document.addEventListener('click',e=>{
   else if(b.id==='nudge'){
     const o=other(),c=count(o,today);
     const left=6-c;
-    notify(left?`${nameOf(me)} nudged you 👀 Get after it, you've got ${left} task${left>1?'s':''} left today.`:`${nameOf(me)} nudged you 👀 You already finished today. Respect.`,'Nudge from '+nameOf(me),'eyes');
+    const fx=P.find(p=>p.id===me).theme==='comic'?'💥':'🌸';
+    notify(left?`${fx} ${nameOf(me)} nudged you 👀 Get after it, you've got ${left} task${left>1?'s':''} left today.`:`${fx} ${nameOf(me)} nudged you 👀 You already finished today. Respect.`,'Nudge from '+nameOf(me),'eyes');
     toast('Nudge sent to '+nameOf(o));b.disabled=true;setTimeout(()=>{b.disabled=false},15000);
   }else if(b.id==='switch'){me=null;try{localStorage.removeItem('me')}catch(err){}render()}
   else if(b.id==='copy'){if(me)navigator.clipboard.writeText(TOPICS[me]).then(()=>toast('Copied')).catch(()=>{})}
